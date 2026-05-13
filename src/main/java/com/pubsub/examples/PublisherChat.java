@@ -3,34 +3,40 @@ package com.pubsub.examples;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class UnsubscriberExample {
+import java.io.PrintWriter;
+import java.net.Socket;
+
+public class PublisherChat {
+
     public static void main(String[] args) {
 
         try {
 
+            // Conecta ao broker
             Socket socket =
                     new Socket(
                             "localhost",
                             5000
                     );
 
+            // Objeto para enviar mensagens
             PrintWriter writer =
                     new PrintWriter(
-                            socket.getOutputStream(),
+                            socket.getOutputStream(),//
                             true
                     );
 
+            // Publica mensagem no tópico "chat"
             writer.println(
-                    "UNSUBSCRIBE|chat"
+                    "PUBLISH|chat|{\"msg\":\"Olá pessoal\"}"
             );
 
             System.out.println(
-                    "Removido do tópico chat"
+                    "Mensagem publicada"
             );
 
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    
 }

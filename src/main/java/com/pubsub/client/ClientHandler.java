@@ -5,6 +5,7 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 import java.io.PrintWriter;
 import java.util.List;
+import com.pubsub.model.Message;
 
 import com.pubsub.broker.TopicManager;
 
@@ -14,7 +15,7 @@ public class ClientHandler implements Runnable  {
     private Socket socket;
 
     // Objeto para enviar mensagens ao cliente
-    private PrintWriter writer;
+    private PrintWriter writer; //Broker enviar mensagens ao cliente.
 
 
     // Construtor
@@ -32,11 +33,11 @@ public class ClientHandler implements Runnable  {
             BufferedReader reader =
                     new BufferedReader(
                             new InputStreamReader(
-                                    socket.getInputStream()
+                                    socket.getInputStream()//pega os dados que chegam pela rede 
                             )
                     );
 
-            // Objeto responsável por enviar mensagens ao cliente
+            // Objeto responsável por enviar mensagens ao cliente//Permite ao Broker:responder;enviar mensagens;publicar aos inscritos.
             writer = new PrintWriter(
                     socket.getOutputStream(),
                     true
@@ -90,8 +91,8 @@ public class ClientHandler implements Runnable  {
                 }
                 else if (command.equals("UNSUBSCRIBE")) {
 
-                   String topic = parts[1];
-                    TopicManager.unsubscribe(
+                   String topic = parts[1]; 
+                    TopicManager.unsubscribe(//remove cliente 
                      topic,
                      this
                     );
@@ -129,15 +130,14 @@ public class ClientHandler implements Runnable  {
                     else {
 
                         // Envia mensagem para todos inscritos
-                        for (ClientHandler client : clients) {
-
-                            client.send(
-                                    "Mensagem no tópico "
-                                            + topic
-                                            + ": "
-                                            + content
+                        Message msg =
+                            new Message(
+                                 topic,
+                                 content           
                             );
-                        }
+
+                        TopicManager.publish(msg);
+    
                     }
                 }
             }

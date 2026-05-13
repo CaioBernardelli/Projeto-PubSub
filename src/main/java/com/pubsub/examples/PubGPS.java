@@ -3,11 +3,8 @@ package com.pubsub.examples;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-import java.io.PrintWriter;
-import java.net.Socket;
-
-public class PublisherExample {
-
+public class PubGPS {
+    
     public static void main(String[] args) {
 
         try {
@@ -22,13 +19,13 @@ public class PublisherExample {
             // Objeto para enviar mensagens
             PrintWriter writer =
                     new PrintWriter(
-                            socket.getOutputStream(),
+                            socket.getOutputStream(),//
                             true
                     );
 
             // Publica mensagem no tópico "chat"
             writer.println(
-                    "PUBLISH|chat|{\"msg\":\"Olá pessoal\"}"
+                    "PUBLISH|gps|{\"msg\":\"joao pessoa fica na paraiba\"}"
             );
 
             System.out.println(
